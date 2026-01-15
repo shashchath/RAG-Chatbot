@@ -1,7 +1,9 @@
 # RAG-Chatbot
 
 A Retrieval-Augmented Generation (RAG) chatbot application that enables you to upload documents and ask questions about their content. This project leverages Azure OpenAI, LangChain, and Streamlit to provide an interactive document Q&A experience.
+## Project Context
 
+This project was developed by following an internal tutorial during my internship and was extended and refined independently to deepen my understanding of retrieval-augmented generation systems.
 ## Features
 
 - **Document Upload**: Support for PDF files and multiple file formats

@@ -2,7 +2,6 @@ from openai import AzureOpenAI
 import os
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
 load_dotenv()
 
 client = AzureOpenAI(
@@ -49,13 +48,13 @@ def hybrid_search(query, vectordb, keyword=None, k=10):
         return [doc for doc, score in semantic_results if keyword.lower() in doc.page_content.lower()]
     else:
         return [doc for doc, _ in semantic_results]
-def generate_response(prompt, model="gpt-4o"):
+def generate_response(prompt, model="gpt-4o", temperature=0.7, max_tokens=1000):
     try:
         response = client.chat.completions.create(
             model=model,
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.7,
-            max_tokens=1000
+            temperature=temperature,
+            max_tokens=max_tokens
         )
         return response.choices[0].message.content.strip()
     except Exception as e:

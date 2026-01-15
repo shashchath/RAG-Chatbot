@@ -9,13 +9,18 @@ from AI_run1 import (
     generate_response,
     embeddings
 )
-st.set_page_config(page_title="Document Q&A", layout="centered")
-st.title("📄 Chat With Your Document")
+st.set_page_config(page_title="Document Q&A", layout="wide")
+st.title("Chat With Your Document")
+
+# Initialize session state
 if "vectordb" not in st.session_state:
     st.session_state.vectordb = None
 
 if "document_text" not in st.session_state:
     st.session_state.document_text = ""
+
+if "conversation_history" not in st.session_state:
+    st.session_state.conversation_history = []
 uploaded_file = st.file_uploader("Upload a document", type=["pdf"])
 
 if uploaded_file:
@@ -42,9 +47,9 @@ if uploaded_file:
         chunks = chunk_text(text)
         vectordb = create_vector_db(chunks, embeddings)
         st.session_state.vectordb = vectordb
-        st.success("✅ Document processed and embedded!")
+        st.success("Document processed and embedded!")
 if st.session_state.vectordb:
-    user_query = st.text_input("💬 Ask a question about the document:")
+    user_query = st.text_input("Ask a question about the document:")
 
     if user_query:
         with st.spinner("Generating response..."):
@@ -56,9 +61,27 @@ Context from the document:
 
 User Question: {user_query}"""
             answer = generate_response(prompt)
-            st.write(context)
-            st.markdown("### 🧠 Response")
-            st.write(answer)
+            
+            # Add to conversation history
+            st.session_state.conversation_history.append({
+                "question": user_query,
+                "answer": answer
+            })
+            st.rerun()
+
+    # Display conversation history
+    if st.session_state.conversation_history:
+        st.markdown("---")
+        st.subheader("Conversation History")
+        
+        if st.button("Clear History"):
+            st.session_state.conversation_history = []
+            st.rerun()
+        
+        for i, exchange in enumerate(reversed(st.session_state.conversation_history), 1):
+            st.markdown(f"**Q{len(st.session_state.conversation_history) - i + 1}:** {exchange['question']}")
+            st.write(exchange['answer'])
+            st.divider()
 
 else:
-    st.info("👆 Please upload and process a document to start asking questions.")
+    st.info("Please upload and process a document to start asking questions.")
