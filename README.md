@@ -13,6 +13,8 @@ This project was developed by following an internal tutorial during my internshi
 - **Azure OpenAI Integration**: Powers responses using GPT-4o model
 - **Interactive Web Interface**: Clean Streamlit UI for easy document interaction
 - **Session State Management**: Persistent document processing within a session
+- **Conversation History**: Track all Q&A exchanges within a session with clear history option
+- **Light/Dark Mode**: Toggle between light and dark themes for comfortable viewing
 
 ## Requirements
 
@@ -74,6 +76,8 @@ Provides a user-friendly Streamlit interface featuring:
 - Interactive question-answering interface
 - Response generation with source context
 - Session state management for multi-turn conversations
+- **Conversation History**: View all past Q&A exchanges with ability to clear history
+- **Theme Selector**: Switch between light and dark modes via sidebar
 
 ## Usage
 
@@ -110,7 +114,20 @@ embeddings = AzureOpenAIEmbeddings(
 
 **Important**: Never commit API keys to version control. Use environment variables or `.env` files instead.
 
-## Customization
+## 🎯 New Features
+
+### Conversation History
+- All Q&A exchanges are automatically saved during your session
+- View your complete conversation in the "Conversation History" section below the chat input
+- Clear button to reset history and start fresh
+- Exchanges are numbered for easy reference
+
+### Theme Customization
+- Toggle between **Light Mode** and **Dark Mode** using the theme selector in the sidebar
+- Theme preference persists within your session
+- Choose the mode that works best for your environment
+
+## 🔧 Customization
 ### Customize System Prompt
 The system prompt determines how the AI responds to queries. To customize it, edit the `prompt` variable in [AI_web1.py](AI_web1.py#L50):
 

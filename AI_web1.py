@@ -10,7 +10,14 @@ from AI_run1 import (
     embeddings
 )
 st.set_page_config(page_title="Document Q&A", layout="wide")
-st.title("Chat With Your Document")
+
+# Theme selector in sidebar
+with st.sidebar:
+    st.markdown("### 🎨 Appearance")
+    theme = st.radio("Select Theme", ["Light", "Dark"], horizontal=True)
+    st.divider()
+
+st.title("📄 Chat With Your Document")
 
 # Initialize session state
 if "vectordb" not in st.session_state:
